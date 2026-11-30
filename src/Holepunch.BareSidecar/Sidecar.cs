@@ -65,7 +65,8 @@ public sealed class Sidecar : Stream
     /// Starts a process with an IPC connection to it. The process must run a
     /// Bare executable built with the embedder of this package, such as
     /// <see cref="Executable"/>, with the entry point as its first argument and
-    /// the arguments that follow it as the rest of <c>Bare.argv</c>.
+    /// the arguments that follow it as the rest of <c>Bare.argv</c>. A relative
+    /// entry point is resolved against the working directory of the process.
     /// </summary>
     /// <remarks>
     /// The connection is passed in the environment of <paramref name="info"/>.

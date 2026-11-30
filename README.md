@@ -30,7 +30,7 @@ Where `app.js` is a Bare entry point using `Bare.IPC`:
 Bare.IPC.on('data', (data) => Bare.IPC.write(data))
 ```
 
-A sidecar is a `Stream`, and the process is an ordinary `Process`, so its standard I/O, environment, and working directory are configured on the `ProcessStartInfo` as usual. Reading returns 0 only once the process has ended `Bare.IPC` and exited, so its exit code is known by then. Disposing the sidecar closes the connection, after which `Bare.IPC` ends and the process may exit on its own.
+A sidecar is a `Stream`, and the process is an ordinary `Process`, so its standard I/O, environment, and working directory are configured on the `ProcessStartInfo` as usual. Reading returns 0 only once the process has ended `Bare.IPC` and exited, so its exit code is known by then. Disposing the sidecar closes the connection. The process exits on its own once `Bare.IPC` closes, which happens when either side ends the connection or the application exits without closing it.
 
 ## Prebuilds
 

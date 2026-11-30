@@ -1,3 +1,9 @@
-Bare.IPC.on('close', () => {}).end()
+Bare.exitCode = 3
 
-setTimeout(() => Bare.exit(3), 200)
+Bare.on('exit', () => {
+  const deadline = Date.now() + 200
+
+  while (Date.now() < deadline);
+})
+
+Bare.IPC.end()
