@@ -33,6 +33,10 @@ internal sealed partial class Windows : Connection
             client.Connect();
             server.WaitForConnection();
 
+            // The remote end owns the handle of the client from here on, which
+            // the finalizer of the client would otherwise close.
+            GC.SuppressFinalize(client);
+
             return new Windows(server, client.SafePipeHandle);
         }
         catch
